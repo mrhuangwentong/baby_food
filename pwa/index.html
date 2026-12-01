@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>宝宝辅食 · 今日推荐</title>
+  <meta name="description" content="专为中国宝宝设计的极简卡片式辅食推荐应用，支持月龄阶段匹配与过敏食材自动屏蔽。" />
+  <meta name="theme-color" content="#FCF8F3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="宝宝辅食" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- 顶部栏 -->
+    <header class="top-header">
+      <button class="baby-status-btn" id="openSettingsFromHeader" type="button" aria-label="设置宝宝月龄和过敏源">
+        <div class="title-row">
+          <span class="app-title">今日辅食推荐</span>
+          <span class="tune-icon" aria-hidden="true">⚙</span>
+        </div>
+        <div class="subtitle-row" id="headerSubtitle">8个月宝宝 · 点此设置月龄与过敏源</div>
+      </button>
+
+      <div class="header-actions">
+        <button class="pill-btn" id="openTodayMenuBtn" type="button">
+          <span>🍽 今日已选</span>
+          <span class="count-badge hidden" id="todayCountBadge">0</span>
+        </button>
+        <button class="icon-circle-btn" id="openSettingsBtn" type="button" aria-label="设置">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- iOS Safari 添加到主屏幕提示（仅非独立模式且未关闭时显示） -->
+    <div class="a2hs-banner hidden" id="a2hsBanner">
+      <span>📲 Safari 点底部「分享」→「添加到主屏幕」，像原生 App 一样全屏用</span>
+      <button type="button" id="closeA2hsBtn" aria-label="关闭提示">✕</button>
+    </div>
+
+    <!-- 分类筛选条 -->
+    <nav class="category-strip" id="categoryStrip" aria-label="辅食分类"></nav>
+
+    <!-- 中央卡片推荐舞台 -->
+    <main class="deck-stage" id="deckStage"></main>
+
+    <!-- 底部单手操作栏 -->
+    <footer class="bottom-dock">
+      <button class="dock-undo" id="undoBtn" type="button" aria-label="撤回上一张" disabled>↺</button>
+      <button class="dock-pass" id="passBtn" type="button">✕ 换下一个</button>
+      <button class="dock-like" id="likeBtn" type="button">♥ 今天吃这个</button>
+    </footer>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- 菜谱详情抽屉 -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true">
+    <div class="sheet-container detail-sheet" id="detailSheetContent"></div>
+  </div>
+
+  <!-- 月龄与过敏设置抽屉 -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true">
+    <div class="sheet-container settings-sheet" id="settingsSheetContent"></div>
+  </div>
+
+  <!-- 今日菜单与收藏抽屉 -->
+  <div class="modal-backdrop hidden" id="menuModal" role="dialog" aria-modal="true">
+    <div class="sheet-container menu-sheet" id="menuSheetContent"></div>
+  </div>
+
+  <script src="./data/recipes.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

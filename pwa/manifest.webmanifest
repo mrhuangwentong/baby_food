@@ -1,0 +1,20 @@
+{
+  "name": "宝宝辅食",
+  "short_name": "宝宝辅食",
+  "description": "极简卡片式中国婴幼儿辅食推荐，按宝宝月龄与过敏源精准匹配每日安全菜谱。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FCF8F3",
+  "theme_color": "#FCF8F3",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
